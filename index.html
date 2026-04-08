@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Onboarding — ポジショニング整理</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1b2a;--navy-l:#1b2d4a;--orange:#f97316;--orange-l:#fb923c;
+  --green:#22c55e;--red:#ef4444;--purple:#7c3aed;--blue:#3b82f6;
+  --white:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g300:#cbd5e1;
+  --g400:#94a3b8;--g500:#64748b;--g600:#475569;--g700:#334155;
+}
+body{font-family:'Noto Sans JP',-apple-system,sans-serif;background:#000;color:var(--white)}
+.slide{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.slide-inner{width:100%;max-width:1000px;padding:60px 48px}
+.sep{height:4px;background:linear-gradient(90deg,var(--orange),var(--purple),var(--orange))}
+
+/* ══ Cover ══ */
+.s-cover{background:linear-gradient(135deg,var(--navy),var(--navy-l))}
+.s-cover::before{content:'';position:absolute;top:-30%;right:-15%;width:600px;height:600px;background:radial-gradient(circle,rgba(249,115,22,.1),transparent 60%);border-radius:50%}
+.cover-label{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:4px;margin-bottom:32px}
+.cover-title{font-size:48px;font-weight:900;line-height:1.2;margin-bottom:16px}
+.cover-title span{color:var(--orange)}
+.cover-sub{font-size:20px;color:var(--g400);line-height:1.6;margin-bottom:40px;font-weight:300}
+.cover-bottom{font-size:13px;color:var(--g600);position:absolute;bottom:40px;left:48px}
+
+/* ══ Era ══ */
+.s-era{background:var(--white);color:var(--navy)}
+.era-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.era-title{font-size:36px;font-weight:900;line-height:1.3;margin-bottom:32px}
+.era-title span{color:var(--orange)}
+.era-point{font-size:15px;color:var(--g600);line-height:1.8;max-width:700px}
+.era-point strong{color:var(--navy)}
+
+/* ══ Shift ══ */
+.s-shift{background:linear-gradient(135deg,var(--navy),var(--navy-l))}
+.shift-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.shift-title{font-size:32px;font-weight:900;margin-bottom:32px}
+.shift-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch}
+.shift-card{border-radius:14px;padding:28px}
+.shift-old{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.shift-new{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2)}
+.shift-card-label{font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:12px}
+.shift-old .shift-card-label{color:var(--red)}
+.shift-new .shift-card-label{color:var(--green)}
+.shift-item{font-size:14px;color:var(--g400);line-height:1.6;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.shift-item:last-child{border-bottom:none}
+.shift-item strong{color:var(--white);display:block;margin-bottom:2px}
+.shift-arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:28px;font-weight:900}
+
+/* ══ Metaphor ══ */
+.s-metaphor{background:var(--white);color:var(--navy)}
+.meta-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.meta-title{font-size:32px;font-weight:900;margin-bottom:12px}
+.meta-sub{font-size:15px;color:var(--g500);margin-bottom:32px}
+.meta-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.meta-card{background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:16px;text-align:center}
+.meta-card-icon{font-size:24px;margin-bottom:6px}
+.meta-card h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.meta-card p{font-size:12px;color:var(--g500);line-height:1.5}
+
+/* ══ Cases ══ */
+.s-cases{background:linear-gradient(135deg,var(--navy),var(--navy-l))}
+.cases-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.cases-title{font-size:32px;font-weight:900;margin-bottom:12px}
+.cases-sub{font-size:15px;color:var(--g400);line-height:1.6;margin-bottom:32px}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.case-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px;transition:all .3s}
+.case-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.case-cat{font-size:10px;font-weight:700;color:var(--orange);letter-spacing:1px;margin-bottom:6px}
+.case-title{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.case-desc{font-size:12px;color:var(--g400);line-height:1.5;margin-bottom:10px}
+.case-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:rgba(249,115,22,.1);color:var(--orange);display:inline-block}
+.cases-note{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15);border-radius:12px;padding:20px 24px;text-align:center;font-size:14px;color:var(--g400);line-height:1.7}
+.cases-note strong{color:var(--orange-l)}
+
+/* ══ Close ══ */
+.s-close{background:var(--white);color:var(--navy);text-align:center}
+.close-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:16px}
+.close-title{font-size:36px;font-weight:900;margin-bottom:16px;line-height:1.3}
+.close-title span{color:var(--orange)}
+.close-sub{font-size:18px;color:var(--g500);line-height:1.6;margin-bottom:40px}
+.caio-card{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--navy-l));color:var(--white);border-radius:20px;padding:36px 48px;text-align:center;max-width:700px}
+.caio-badge{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.caio-title{font-size:28px;font-weight:900;color:var(--orange-l);margin-bottom:8px;line-height:1.3}
+.caio-full{font-size:14px;color:var(--g400);margin-bottom:16px}
+.caio-desc{font-size:14px;color:var(--g400);line-height:1.7;margin-bottom:20px;text-align:left}
+.caio-list{list-style:none;text-align:left;margin-bottom:16px}
+.caio-list li{font-size:13px;color:var(--g400);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:8px}
+.caio-list li:last-child{border-bottom:none}
+.caio-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:5px}
+.caio-bottom{font-size:16px;font-weight:900;color:var(--orange-l);padding-top:16px;border-top:1px solid rgba(255,255,255,.1);line-height:1.5}
+
+@media(max-width:768px){
+  .slide-inner{padding:40px 20px}
+  .cover-title{font-size:30px}
+  .shift-grid{grid-template-columns:1fr;gap:16px}
+  .shift-arrow{transform:rotate(90deg);padding:8px 0}
+  .cases-grid,.meta-cards{grid-template-columns:1fr}
+  .era-title,.shift-title,.meta-title,.cases-title,.close-title{font-size:24px}
+  .caio-card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ 1. Cover ═══ -->
+<div class="slide s-cover">
+  <div class="slide-inner" style="position:relative;z-index:1">
+    <div class="cover-label">JUNGLE GYM INC.</div>
+    <h1 class="cover-title" style="font-size:40px;line-height:1.4">
+      <span>AIに乗り遅れない体制を作る</span><br>
+      = ジャングルジムをパートナーに引き入れる。
+    </h1>
+    <p class="cover-sub" style="font-size:28px;font-weight:700;color:var(--white);margin-bottom:24px">
+      その瞬間から安心してください。
+    </p>
+    <p class="cover-sub" style="font-size:16px">
+      御社のCAIO（チーフAIオフィサー）を、うちらが兼任します。
+    </p>
+  </div>
+  <div class="cover-bottom">JUNGLE GYM INC. / AI Onboarding</div>
+</div>
+<div class="sep"></div>
+
+<!-- ═══ 2. 時代認識 ═══ -->
+<div class="slide s-era">
+  <div class="slide-inner">
+    <div class="era-label">CONTEXT</div>
+    <h2 class="era-title">AI時代は<span>進み続ける</span></h2>
+    <div style="margin-bottom:32px">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="max-width:900px;width:100%">
+        <defs>
+          <linearGradient id="gLine" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+        </defs>
+        <rect x="0" y="0" width="900" height="320" rx="16" fill="#f8fafc"/>
+        <text x="40" y="35" font-size="11" font-weight="700" fill="#f97316" letter-spacing="2" font-family="Noto Sans JP,sans-serif">AI時代の進行</text>
+        <path d="M40,60 Q450,20 860,60" stroke="url(#gLine)" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+        <text x="100" y="55" font-size="10" fill="#64748b" font-family="Noto Sans JP,sans-serif">ChatGPT</text>
+        <text x="300" y="42" font-size="10" fill="#64748b" font-family="Noto Sans JP,sans-serif">Claude Code</text>
+        <text x="500" y="38" font-size="10" fill="#64748b" font-family="Noto Sans JP,sans-serif">OpenCloud</text>
+        <text x="680" y="42" font-size="10" fill="#64748b" font-family="Noto Sans JP,sans-serif">Maison?</text>
+        <text x="800" y="55" font-size="10" fill="#7c3aed" font-weight="700" font-family="Noto Sans JP,sans-serif">AGI...</text>
+        <text x="40" y="105" font-size="11" font-weight="700" fill="#22c55e" letter-spacing="2" font-family="Noto Sans JP,sans-serif">JUNGLE GYM（先を走り続ける）</text>
+        <path d="M40,120 Q450,85 820,115" stroke="#22c55e" stroke-width="3" fill="none" stroke-dasharray="8,4"/>
+        <circle cx="820" cy="115" r="16" fill="#22c55e"/>
+        <text x="820" y="120" text-anchor="middle" font-size="14" fill="#fff" font-family="Noto Sans JP,sans-serif">&#127939;</text>
+        <line x1="805" y1="120" x2="640" y2="175" stroke="#f97316" stroke-width="3"/>
+        <line x1="805" y1="120" x2="540" y2="200" stroke="#f97316" stroke-width="2" stroke-dasharray="6,3"/>
+        <line x1="805" y1="120" x2="420" y2="230" stroke="#f97316" stroke-width="2" stroke-dasharray="6,3"/>
+        <rect x="590" y="155" width="100" height="44" rx="8" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+        <text x="640" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">パートナー企業A</text>
+        <text x="640" y="190" text-anchor="middle" font-size="9" fill="#22c55e" font-family="Noto Sans JP,sans-serif">引っ張られて前進</text>
+        <rect x="485" y="180" width="110" height="44" rx="8" fill="#fff" stroke="#f97316" stroke-width="2"/>
+        <text x="540" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">パートナー企業B</text>
+        <text x="540" y="215" text-anchor="middle" font-size="9" fill="#f97316" font-family="Noto Sans JP,sans-serif">引っ張られて前進</text>
+        <rect x="365" y="210" width="110" height="44" rx="8" fill="#fff" stroke="#f97316" stroke-width="1.5"/>
+        <text x="420" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">パートナー企業C</text>
+        <text x="420" y="245" text-anchor="middle" font-size="9" fill="#f97316" font-family="Noto Sans JP,sans-serif">これから引っ張る</text>
+        <rect x="80" y="220" width="130" height="44" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+        <text x="145" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b" font-family="Noto Sans JP,sans-serif">パートナーなし企業</text>
+        <text x="145" y="255" text-anchor="middle" font-size="9" fill="#991b1b" font-family="Noto Sans JP,sans-serif">止まっている / 鈍化</text>
+        <rect x="40" y="280" width="820" height="30" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+        <text x="450" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b" font-family="Noto Sans JP,sans-serif">半年後にMaisonが出たら？1年後にAGIが来たら？ &mdash; その時に追えるんですか？独力で。</text>
+      </svg>
+    </div>
+    <p class="era-point">
+      <strong>AI時代は「ある地点に到達すればOK」ではない。</strong><br>
+      進み続ける。半年後にMaisonが出たら、今言ってることは全部変わる。<br><br>
+      <strong>ゴール固定型のサービスは、時代に置いていかれる。</strong><br>
+      「4段目に上がれ」と言い続けても、4段目自体が動いている。<br><br>
+      <strong>だから必要なのは「一緒に走り続けるパートナー」。</strong>
+    </p>
+  </div>
+</div>
+<div class="sep"></div>
+
+<!-- ═══ 3. 旧 vs 新 ═══ -->
+<div class="slide s-shift">
+  <div class="slide-inner">
+    <div class="shift-label">POSITIONING SHIFT</div>
+    <h2 class="shift-title">何が変わったのか</h2>
+    <div class="shift-grid">
+      <div class="shift-card shift-old">
+        <div class="shift-card-label">BEFORE: 研修/ソリューション売り</div>
+        <div class="shift-item"><strong>売るもの</strong>カリキュラム、ソリューション、ツール</div>
+        <div class="shift-item"><strong>立ち位置</strong>教育者。「教えてあげる」</div>
+        <div class="shift-item"><strong>期間</strong>3ヶ月の売り切り</div>
+        <div class="shift-item"><strong>ゴール</strong>固定（L4に上がれ）</div>
+        <div class="shift-item"><strong>リスク</strong>Claude Codeの新版でカリキュラム崩壊</div>
+        <div class="shift-item"><strong>価格の根拠</strong>研修コスト=月40万。競合と比較される</div>
+      </div>
+      <div class="shift-arrow">&rarr;</div>
+      <div class="shift-card shift-new">
+        <div class="shift-card-label">AFTER: AI時代のパートナー（Fractional CAIO）</div>
+        <div class="shift-item"><strong>売るもの</strong>パートナーとしての時間（月2-3コマ）</div>
+        <div class="shift-item"><strong>立ち位置</strong>御社のCAIO（チーフAIオフィサー）を兼任</div>
+        <div class="shift-item"><strong>期間</strong>長期伴走（LTV最大化）</div>
+        <div class="shift-item"><strong>ゴール</strong>動的（時代と一緒に進む）</div>
+        <div class="shift-item"><strong>リスク</strong>新技術が出るほど価値が上がる</div>
+        <div class="shift-item"><strong>価格の根拠</strong>CAIOの兼任=比較対象がない</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sep"></div>
+
+<!-- ═══ 4. マッチョ図 ═══ -->
+<div class="slide s-metaphor">
+  <div class="slide-inner">
+    <div class="meta-label">OUR POSITION</div>
+    <h2 class="meta-title">JGIはAI時代の先頭を走り、クライアントを引っ張る</h2>
+    <p class="meta-sub">御社のCAIO（チーフAIオフィサー）として、AI時代の進化に伴走し続ける。</p>
+    <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" style="max-width:900px;width:100%">
+      <rect x="0" y="0" width="900" height="400" rx="16" fill="#f8fafc"/>
+      <line x1="40" y1="350" x2="860" y2="350" stroke="#e2e8f0" stroke-width="2"/>
+      <text x="40" y="380" font-size="10" fill="#94a3b8" font-family="Noto Sans JP,sans-serif">今</text>
+      <text x="300" y="380" font-size="10" fill="#94a3b8" font-family="Noto Sans JP,sans-serif">3ヶ月後</text>
+      <text x="560" y="380" font-size="10" fill="#94a3b8" font-family="Noto Sans JP,sans-serif">1年後</text>
+      <text x="800" y="380" font-size="10" fill="#94a3b8" font-family="Noto Sans JP,sans-serif">AGI時代</text>
+      <path d="M80,280 C200,250 400,160 780,60" stroke="#22c55e" stroke-width="4" fill="none"/>
+      <circle cx="780" cy="60" r="24" fill="#22c55e"/>
+      <text x="780" y="66" text-anchor="middle" font-size="20" fill="#fff">&#128170;</text>
+      <text x="780" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#22c55e" font-family="Noto Sans JP,sans-serif">JGI = 御社のCAIO</text>
+      <line x1="760" y1="70" x2="580" y2="140" stroke="#f97316" stroke-width="3"/>
+      <line x1="760" y1="70" x2="480" y2="180" stroke="#f97316" stroke-width="2.5"/>
+      <line x1="760" y1="70" x2="350" y2="230" stroke="#f97316" stroke-width="2" stroke-dasharray="6,3"/>
+      <rect x="530" y="120" width="100" height="40" rx="8" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+      <text x="580" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">企業A</text>
+      <rect x="425" y="160" width="110" height="40" rx="8" fill="#fff" stroke="#f97316" stroke-width="2"/>
+      <text x="480" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">企業B</text>
+      <rect x="290" y="210" width="120" height="40" rx="8" fill="#fff" stroke="#f97316" stroke-width="1.5"/>
+      <text x="350" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">企業C（New）</text>
+      <rect x="60" y="270" width="120" height="40" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+      <text x="120" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b" font-family="Noto Sans JP,sans-serif">CAIOなし</text>
+      <text x="120" y="304" text-anchor="middle" font-size="9" fill="#991b1b" font-family="Noto Sans JP,sans-serif">止まっている</text>
+      <rect x="560" y="280" width="300" height="55" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="710" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1b2a" font-family="Noto Sans JP,sans-serif">CAIOとして走りながら提供するもの</text>
+      <text x="580" y="320" font-size="10" fill="#64748b" font-family="Noto Sans JP,sans-serif">最新ナレッジ / Javis / エージェント構築 / カリキュラム / コンサル</text>
+    </svg>
+    <div class="meta-cards">
+      <div class="meta-card">
+        <div class="meta-card-icon">&#128170;</div>
+        <h4>JGIが先を走る</h4>
+        <p>農業からシェルターまで。業務領域の広さ=最新AIの実践量。誰よりも早く試して、使えるものだけ届ける。</p>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-icon">&#128279;</div>
+        <h4>紐で繋がっている</h4>
+        <p>パートナー契約がある限り、JGIの進化が自動的にクライアントに届く。一人で追いかける必要がない。</p>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-icon">&#128200;</div>
+        <h4>時代が進むほど価値が増す</h4>
+        <p>新技術が出るほど「CAIOがいてよかった」になる。LTVが自然に伸びる構造。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sep"></div>
+
+<!-- ═══ 5. 事例（呼び水） ═══ -->
+<div class="slide s-cases">
+  <div class="slide-inner">
+    <div class="cases-label">USE CASES</div>
+    <h2 class="cases-title">今の技術で、あなたの会社でも<span style="color:var(--orange)">これ</span>ができる</h2>
+    <p class="cases-sub">外注しなくていい。現時点の最新AIで、御社のチーム自身がこれを作れる時代です。<br>「すげー」「うちでもできるの？」 &mdash; できます。そのお手伝いをします。</p>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-cat">営業</div>
+        <div class="case-title">トップ営業の暗黙知を全員の武器にする</div>
+        <div class="case-desc">Zoom商談をAIが全件分析。エースの勝ちパターンで全メンバーを個別コーチング。育成期間6ヶ月→2ヶ月。</div>
+        <span class="case-tag">セールスコーチAI</span>
+      </div>
+      <div class="case-card">
+        <div class="case-cat">バックオフィス</div>
+        <div class="case-title">契約書のリスク箇所を30分で自動チェック</div>
+        <div class="case-desc">法務部なし企業の味方。AIが不利な条項を検出し修正案を提示。弁護士費用を年40-80万削減。</div>
+        <span class="case-tag">リーガルチェッカーAI</span>
+      </div>
+      <div class="case-card">
+        <div class="case-cat">プロジェクト管理</div>
+        <div class="case-title">進捗報告を自動生成。作成時間ゼロ</div>
+        <div class="case-desc">Backlog・Chatwork・カレンダーから自動集約。毎週Notionにレポート配信。PMの月12時間を取り戻す。</div>
+        <span class="case-tag">レポーターAI</span>
+      </div>
+      <div class="case-card">
+        <div class="case-cat">ナレッジ管理</div>
+        <div class="case-title">社内マニュアルを「聞ける」に変える</div>
+        <div class="case-desc">読まれないマニュアル+ベテランの口頭知識をAIに集約。Slackで「○○のやり方は？」に即回答。</div>
+        <span class="case-tag">ナレッジキーパーAI</span>
+      </div>
+      <div class="case-card">
+        <div class="case-cat">マーケティング</div>
+        <div class="case-title">SNS・ブログを週3本ペースで量産</div>
+        <div class="case-desc">御社のトーンを学習したAIが下書き。ネタ出しもAI。外注費ゼロで発信量6倍。中の人感が最大の武器。</div>
+        <span class="case-tag">コンテンツライターAI</span>
+      </div>
+      <div class="case-card">
+        <div class="case-cat">社内コミュニケーション</div>
+        <div class="case-title">PJ全貌を理解するAI壁打ち相手</div>
+        <div class="case-desc">MTG内容を自動蓄積。経緯・意思決定・未解決論点を全て理解したAIとSlackでいつでも壁打ち。</div>
+        <span class="case-tag">プロジェクトブレインAI</span>
+      </div>
+    </div>
+    <div class="cases-note">
+      <strong>これは全て、外注ではなく御社のチームが作れるものです。</strong><br>
+      私たちがCAIOとして伴走しながら、一緒に構築していきます。<br>
+      <strong>「すげー、そんなんできるんや」→「うちでもやりたい」→「一緒にやりましょう」</strong>
+    </div>
+  </div>
+</div>
+<div class="sep"></div>
+
+<!-- ═══ 6. クロージング ═══ -->
+<div class="slide s-close">
+  <div class="slide-inner">
+    <div class="close-label">CLOSING</div>
+    <h2 class="close-title">
+      <span>御社のCAIO</span>（チーフAIオフィサー）を、<br>
+      うちらが兼任します。
+    </h2>
+    <p class="close-sub">
+      AIに乗り遅れない体制を作る = ジャングルジムをパートナーに引き入れる。<br>
+      その瞬間から安心してください。
+    </p>
+    <div class="caio-card">
+      <div class="caio-badge">FRACTIONAL CAIO</div>
+      <div class="caio-title">御社のチーフAIオフィサーを、<br>JGIが兼任します。</div>
+      <div class="caio-full">Chief AI Officer as a Service</div>
+      <div class="caio-desc">
+        AI時代は進み続ける。半年後、1年後、どんな技術が来ても追い続けられる体制。<br>
+        カリキュラムも、Javisも、エージェント構築も、コンサルも &mdash; 全部手段。<br>
+        売っているのは<strong style="color:var(--orange-l)">「AI時代の安心」</strong>。
+      </div>
+      <ul class="caio-list">
+        <li>最新AIの情報を常にキャッチアップし、御社に最適化して届ける</li>
+        <li>社内のAIレベルを査定し、段階的に引き上げるロードマップを設計</li>
+        <li>エージェント構築・カリキュラム・Javis提供 &mdash; 手段は柔軟に</li>
+        <li>新技術が出るたびに「これ、御社ならこう使えます」を提案</li>
+        <li>社内にAI人材を育て、最終的に自走できる組織にして卒業</li>
+      </ul>
+      <div class="caio-bottom">
+        あなたたちのエージェントは、<br>人間の私たちです。
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
